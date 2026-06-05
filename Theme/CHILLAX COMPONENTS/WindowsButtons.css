@@ -1,0 +1,290 @@
+/* ═══════════════════════════════════════════════════════
+   TITLEBAR — Diler custom
+   ═══════════════════════════════════════════════════════ */
+
+/* ── загальний відступ бару ── */
+.bar_c38106 {
+    padding: 3px 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   WORDMARK (ліво)
+   ══════════════════════════════════════════════════════ */
+
+.leading_c38106::before {
+    content: "‏‏‎ ◈  d i l e r";
+    font-size: 11px;
+    font-weight: 800;
+    font-family: "Poppins", sans-serif !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    /* фон — акцентний градієнт + blur */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.28) 0%,
+            rgba(12, 12, 14, 0.72)        100%
+        );
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+
+    /* рамка */
+    border: 1px solid rgba(var(--accentcolor), 0.35);
+    border-radius: 10px;
+
+    /* тінь + glow */
+    box-shadow:
+        0 2px 14px rgba(0,0,0,0.45),
+        0 0 18px rgba(var(--accentcolor), 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+
+    padding: 7px 16px 7px 12px;
+    margin-left: calc(max(var(--window-margin), 4px));
+    pointer-events: all;
+
+    /* текст — shimmer градієнт */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-image:
+        linear-gradient(
+            90deg,
+            #ffffff      0%,
+            var(--accentcolorV2) 45%,
+            #ffffff      80%,
+            var(--accentcolorV2) 100%
+        );
+    background-size: 200% auto;
+
+    will-change: letter-spacing, box-shadow, background-position;
+    transition:
+        letter-spacing   0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow       0.45s ease,
+        background-position 0.6s ease;
+}
+
+.leading_c38106:hover::before {
+    content: "‏‏‎ ◈  d i l e r";
+    letter-spacing: 5px;
+    box-shadow:
+        0 4px 20px rgba(0,0,0,0.55),
+        0 0 28px rgba(var(--accentcolor), 0.35),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    background-position: 100% center;
+    border-color: rgba(var(--accentcolor), 0.6);
+}
+
+/* light theme wordmark */
+.theme-light .leading_c38106::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.18) 0%,
+            rgba(240, 240, 245, 0.82)      100%
+        );
+    background-image:
+        linear-gradient(
+            90deg,
+            #222        0%,
+            var(--accentcolorV2) 50%,
+            #222        100%
+        );
+    background-size: 200% auto;
+    border-color: rgba(var(--accentcolor), 0.3);
+}
+
+
+/* ══════════════════════════════════════════════════════
+   НАЗВА СЕРВЕРУ (центр)
+   ══════════════════════════════════════════════════════ */
+
+.title__85643 {
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.2) 0%,
+            rgba(12, 12, 14, 0.65)        100%
+        );
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+
+    border: 1px solid rgba(var(--accentcolor), 0.25);
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+    color: var(--header-primary) !important;
+
+    transition:
+        box-shadow   0.3s ease,
+        border-color 0.3s ease;
+}
+
+.title__85643:hover {
+    border-color: rgba(var(--accentcolor), 0.5);
+    box-shadow:
+        0 4px 18px rgba(0,0,0,0.5),
+        0 0 16px rgba(var(--accentcolor), 0.2),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.theme-light .title__85643 {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.12) 0%,
+            rgba(240, 240, 245, 0.82)      100%
+        );
+}
+
+
+/* ══════════════════════════════════════════════════════
+   КНОПКИ ПРАВОРУЧ (inbox, help, snapshot)
+   ══════════════════════════════════════════════════════ */
+
+.trailing_c38106 {
+    margin-right: calc(max(var(--window-margin), 4px));
+    gap: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.recentsIcon_ea0547,
+.trailing_c38106 > .anchor_edefb8,
+.trailing_c38106 > .clickable_c99c29,
+.trailing_c38106 > .clickable__9293f {
+    height: var(--space-32);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.18) 0%,
+            rgba(12, 12, 14, 0.65)         100%
+        );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(var(--accentcolor), 0.22);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+
+    will-change: transform, box-shadow;
+    transition:
+        transform    0.18s cubic-bezier(0.34, 1.4, 0.64, 1),
+        box-shadow   0.18s ease,
+        border-color 0.18s ease,
+        background   0.18s ease;
+}
+
+.recentsIcon_ea0547:hover,
+.trailing_c38106 > .anchor_edefb8:hover,
+.trailing_c38106 > .clickable_c99c29:hover,
+.trailing_c38106 > .clickable__9293f:hover {
+    transform: translateY(-2px) scale(1.06);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.38) 0%,
+            rgba(20, 18, 22, 0.8)          100%
+        );
+    border-color: rgba(var(--accentcolor), 0.55);
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.45),
+        0 0 14px rgba(var(--accentcolor), 0.25);
+}
+
+.recentsIcon_ea0547:active,
+.trailing_c38106 > .anchor_edefb8:active,
+.trailing_c38106 > .clickable_c99c29:active,
+.trailing_c38106 > .clickable__9293f:active {
+    transform: scale(0.94);
+    transition-duration: 0.08s;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   WIN КНОПКИ (min / max / close) — з'єднані
+   ══════════════════════════════════════════════════════ */
+
+.winButtons_c38106 {
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(var(--accentcolor), 0.25);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.winButtons_c38106 > div {
+    height: var(--space-32);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.16) 0%,
+            rgba(12, 12, 14, 0.68)         100%
+        );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition:
+        background 0.15s ease,
+        transform  0.15s ease;
+}
+
+/* перша — ліво скруглення */
+.winButton_c38106:nth-child(1) {
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* середня */
+.winButton_c38106:nth-child(2) {
+    border-radius: 0;
+    border-left: 1px solid rgba(var(--accentcolor), 0.15);
+    border-right: 1px solid rgba(var(--accentcolor), 0.15);
+}
+
+/* остання — права + close (червона при ховері) */
+.winButton_c38106:nth-child(3) {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.winButtons_c38106 > div:hover {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--accentcolor), 0.45) 0%,
+            rgba(20, 18, 22, 0.85)         100%
+        );
+    box-shadow: inset 0 0 12px rgba(var(--accentcolor), 0.2);
+}
+
+/* close кнопка — червоний при ховері */
+.winButton_c38106:nth-child(3):hover {
+    background: linear-gradient(135deg, rgba(229,46,46,0.7), rgba(30,10,10,0.85)) !important;
+    box-shadow: inset 0 0 14px rgba(229,46,46,0.35) !important;
+}
+
+/* іконки SVG — плавний поворот */
+.winButton_c38106 > svg {
+    will-change: transform;
+    transition: transform 0.15s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.winButton_c38106:hover > svg {
+    transform: rotate(45deg) scale(1.1);
+}
